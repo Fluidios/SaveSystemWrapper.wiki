@@ -1,3 +1,3 @@
 # API Reference
-[SaveManager](SaveManager)
-[SMSettings](SMSettings)
+[SaveManager](SaveManager)\
+[SMSettings](SMSettings)\
