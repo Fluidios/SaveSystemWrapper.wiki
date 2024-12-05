@@ -19,3 +19,21 @@ using Game.SaveSystem.Core;
 var saveData = SaveSystem.Load<SaveData>("saveDataKey", defaultValue: new SaveData());
 Console.WriteLine($"Player Name: {saveData.PlayerName}, Score: {saveData.Score}");
 ```
+
+### Deleting Data
+```csharp
+using Game.SaveSystem.Core;
+
+//you can delete specific key in default save file in slot 0
+SaveSystem.DeleteKey("saveDataKey");
+//you can delete specific key in default save file in slot 1
+SaveSystem.DeleteKey("saveDataKey", new SMSettings(){SaveSlot = 1});
+//delete specific key in file "achievements.json" save slot 0
+SaveSystem.DeleteKey("saveDataKey", new SMSettings("achievementsSave.json");
+//delete save file "achievementsSave.json" in save slot 1
+SaveSystem.DeleteAll(new SMSettings("achievementsSave.json"){SaveSlot = 1});
+//you can delete all save files in 0 save slot
+SaveSystem.DeleteAll();
+//delete all save files in 1 save slot
+SaveSystem.DeleteAll(new SMSettings(string.Empty){SaveSlot = 1});
+```
