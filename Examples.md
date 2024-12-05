@@ -8,8 +8,10 @@ using Game.SaveSystem.Core;
 var saveData = new SaveData();
 saveData.PlayerName = "Player1";
 saveData.Score = 1000;
-
+//save data at saveDataKey at default save file save slot 0
 SaveManager.Save("saveDataKey", saveData);
+//save data at saveDataKey at saveAchievements.json file at slot 1
+SaveManager.Save("saveDataKey", saveData, new SMSettings("saveAchievements.json"){SaveSlot = 1}));
 ```
 
 ### Loading Data
